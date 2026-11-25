@@ -5,7 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Abhinash Shrestha | Engineer</title>
-<meta name="description" content="Engineering production platforms, cloud infrastructure, databases and client integrations. Architecture, implementation, operations and recovery."/>
+<meta name="description" content="DevOps and infrastructure engineering: production Kubernetes, Linux, database reliability, cloud delivery, networking, security and technical architecture."/>
 <link rel="canonical" href="https://abhinashshrestha.github.io/"/>
 <style>
     :root {
@@ -290,6 +290,7 @@
     @media (max-width: 700px) {
       .project-index { grid-template-columns: 1fr; gap: 16px; }
       .project-note { max-width: none; text-align: left; }
+      .contacts, .page-nav { gap: 10px 16px; }
       h1 { overflow-wrap: break-word; }
       li, p, a { overflow-wrap: break-word; }
     }
@@ -307,19 +308,21 @@
 <main class="page" id="top">
 <header>
 <h1>Abhinash Shrestha</h1>
+<p class="subtitle">Engineer — Infrastructure, platforms and reliability</p>
 <div class="contacts">
 <a href="https://www.linkedin.com/in/abhinashshrestha/">LinkedIn</a>
 <a href="https://github.com/AbhinashShrestha">GitHub</a>
 </div>
 <nav class="page-nav" aria-label="Page sections">
-<a href="#work">Work</a><a href="#skills">Technical skills</a><a href="#education">Education</a>
+<a href="#work">Work</a><a href="#independent">Independent engineering</a><a href="#skills">Technical skills</a><a href="#education">Education</a>
 </nav>
 </header>
 <section aria-labelledby="profile-heading">
 <h2 id="profile-heading">Profile</h2>
 <div class="profile">
-<p>I’m an engineer building and operating production platforms, cloud infrastructure and client integrations. My work spans telecom, payments, hosting, communications and self-hosted AI in cloud and on-premises environments. I work from requirements and architecture through implementation, troubleshooting, upgrades and recovery.</p>
-<p>I work with clients, developers and vendors to turn requirements into designs, implementation plans and systems their teams can operate. I explain trade-offs around capacity, security, cost, availability and recovery, and document decisions and operating procedures.</p>
+<p>I’m an engineer working on infrastructure, production systems and platform delivery across cloud and on-premises environments. My work spans telecom, payments, hosting, communications and self-hosted AI, from initial architecture and sizing to implementation, operational support, incident recovery and handover.</p>
+<p>I work across Linux, Kubernetes, databases, networking, security and delivery tooling, often where several teams or external systems meet. I translate requirements into implementation plans, explain trade-offs around capacity, security, cost and recovery, and validate changes against the service behaviour rather than only component health.</p>
+<p>The project record below distinguishes operational systems, working prototypes, architecture proposals and labs. Client-specific identifiers and private infrastructure details are omitted.</p>
 </div>
 </section>
 <section id="work" aria-labelledby="work-heading">
@@ -329,30 +332,31 @@
 <div><h3>Smart Solutions Technology Pvt. Ltd.</h3><div class="title">DevOps Engineer</div></div>
 <div class="role-meta">October 2024 – Present</div>
 </div>
-<p class="role-summary">Design, build and operate client infrastructure. Work includes capacity planning, deployment automation, application integrations, incident recovery, upgrades and handover, with coordination across clients, developers and vendors.</p>
+<p class="role-summary">Design, build and operate client infrastructure, including capacity planning, deployment automation, application integrations, incident recovery, security remediation and lifecycle upgrades. Coordinate technical decisions and implementation with client infrastructure and security teams, application developers and vendors; prepare HLDs, LLDs, change procedures, incident documentation and handover materials.</p>
 <nav class="project-index" aria-label="Project index">
 <div><p>Platform delivery and operations</p><ul>
-<li><a href="#dms">Ncell DMS</a></li>
-<li><a href="#support">Production support across client platforms</a></li>
-<li><a href="#sra">Ncell SRA</a></li>
+<li><a href="#distribution-platform">Telecom distribution platform</a></li>
+<li><a href="#support">Cross-platform production troubleshooting</a></li>
+<li><a href="#registration-platform">Telecom registration platform</a></li>
 <li><a href="#ai">AI platform architecture and self-hosted inference</a></li>
-<li><a href="#famclub">FAM CLUB</a></li>
-<li><a href="#cloudsuite">Ncell CloudSuite</a></li>
-<li><a href="#digipay">DigiPay</a></li>
+<li><a href="#communications-platform">Messaging and calling platform</a></li>
+<li><a href="#hosting-platform">Telecom hosting and billing platform</a></li>
+<li><a href="#payment-platform">Payment infrastructure</a></li>
 </ul></div>
 <div><p>Architecture proposals and assessments</p><ul>
-<li><a href="#source2pay">Source2Pay</a></li>
-<li><a href="#staas">STaaS</a></li>
-<li><a href="#wfms">Ncell WFMS</a></li>
+<li><a href="#procurement-platform">Procurement platform</a></li>
+<li><a href="#storage-service">Ceph storage service</a></li>
+<li><a href="#workforce-platform">Workforce management platform</a></li>
 <li><a href="#idp">Internal Developer Platform</a></li>
-<li><a href="#dte">Ncell DTE replacement</a></li>
-<li><a href="#corecollective">Core Collective</a></li>
-<li><a href="#cheers">Cheers</a></li>
+<li><a href="#legacy-platform">Legacy platform replacement</a></li>
+<li><a href="#gym-saas">Gym SaaS</a></li>
+<li><a href="#azure-assessment">Azure platform assessment</a></li>
+<li><a href="#vpn-mfa">Enterprise VPN MFA migration</a></li>
 </ul></div>
 <div><p>Internal infrastructure, labs and service research</p><ul>
 <li><a href="#internal">Internal infrastructure and operational automation</a></li>
-<li><a href="#rbm">Banking systems support</a></li>
-<li><a href="#pms">PMS</a></li>
+<li><a href="#banking-infrastructure">Banking systems support</a></li>
+<li><a href="#performance-management">Performance management workload</a></li>
 <li><a href="#fusionpbx">FusionPBX / FreeSWITCH telephony</a></li>
 <li><a href="#openstack">GCP / OpenStack all-in-one lab</a></li>
 <li><a href="#openbao">OpenBao secrets-management lab</a></li>
@@ -360,47 +364,48 @@
 </ul></div>
 </nav>
 <section class="project-group" id="platforms" aria-labelledby="platforms-heading"><h3 id="platforms-heading">Platform delivery and operations</h3>
-<article class="project" id="dms">
+<article class="project" id="distribution-platform">
 <div class="project-head">
-<h4>Ncell DMS — Distribution Management System</h4>
-<span class="project-note">Production platform and ongoing operations</span>
+<h4>Telecom distribution platform — Kubernetes and database reliability</h4>
+<span class="project-note">Production delivery and ongoing operations</span>
 </div>
-<p class="context">Infrastructure for a nationwide SIM sales and distribution platform on Oracle PCA X10. My work includes architecture, implementation, deployment tooling, database availability and production support.</p>
+<p class="context">Infrastructure for a telecom sales and distribution application on Oracle PCA. Delivered a working microservices platform and continue supporting its deployment, ingress, data and operational tooling.</p>
 <ul>
-<li><strong>Platform delivery.</strong> Delivered the initial working platform in about three months for 10+ microservices. The 11-node RKE2 topology separates three etcd nodes, three control-plane nodes and five workers. The design includes HAProxy/API-gateway paths, DMZ/frontend components and PostgreSQL HA.</li>
-<li><strong>Resource sizing.</strong> Rightsized allocated resources using production utilization, Kubernetes requests/limits, VM metrics and Grafana/Kibana data. Recommendations account for workload demand, failure scenarios and the headroom needed to maintain availability.</li>
-<li><strong>Deployment pipelines.</strong> Established CI/CD and GitOps through GitLab, Jenkins, SonarQube and Trivy checks, Nexus artifact storage, Helm and Argo CD. Maintain the pipelines and work with application teams to troubleshoot build, registry, image and deployment failures.</li>
-<li><strong>Monitoring.</strong> Integrated Prometheus, Grafana, Alertmanager and Elasticsearch/Kibana/Fleet with the client’s SOC/FMS. Mapped SNMP OIDs/MIBs and traps, wrote PromQL alerts and tuned thresholds to the client’s operating requirements.</li>
-<li><strong>Database availability and recovery.</strong> Manage PostgreSQL with Patroni, etcd, HAProxy and Keepalived, covering hardening, backups and failover validation. After a datacenter fault, the surviving leader and synchronous standby maintained database availability. Diagnosed timeline divergence on the returning member, recovered and rejoined it, then verified streaming replication, zero lag and healthy etcd membership.</li>
-<li><strong>Certificate renewal without downtime.</strong> Renewed certificates across all 11 RKE2 nodes without service outage, using pre-change health checks, a verified etcd snapshot, rolling restarts, post-change validation and rollback preparation.</li>
-<li><strong>Air-gapped recovery.</strong> Restored Argo CD and Cilium/Hubble through offline image transfer/import, pull-policy correction and certificate repair. Resolved an expired Hubble certificate incident in approximately one hour, then verified the relay, UI, operator and all 11 agents. Configured automated Hubble certificate rotation to address the cause of the incident.</li>
-<li><strong>Disaster recovery plan.</strong> Designed multi-datacenter warm-standby recovery for Kubernetes, PostgreSQL, GitLab, Nexus, Keycloak, HAProxy and frontend services. The plan covers backups, promotion, fencing/STONITH, approvals, failover/failback automation, smoke tests, monitoring and drills. Achievable RTO and RPO depend on the agreed recovery process.</li>
-<li><strong>Documentation and client handover.</strong> Produce HLD/LLD documents, network/IP/VIP plans, capacity sheets, communication matrices, firewall requirements, MOPs and runbooks. Present changes to infrastructure and security teams, document RCAs and handover procedures, and propose improvements to credential management, secrets rotation, audit logging and tracing.</li>
+<li><strong>Platform delivery.</strong> Designed and implemented a multi-node RKE2 platform for more than ten microservices, with separate control-plane, datastore and workload roles. Integrated application ingress, frontend and database availability into the deployment. Delivered the initial working platform in approximately three months.</li>
+<li><strong>Capacity and availability.</strong> Used observed VM and workload utilization, Kubernetes requests and limits, and Grafana/Kibana data to reduce compute allocations while retaining capacity for failover. Distinguished resource headroom from nominal VM allocation when discussing availability and sizing with the client.</li>
+<li><strong>Delivery infrastructure.</strong> Established CI/CD workflows using GitLab, Jenkins, SonarQube, Trivy, Nexus and Helm, with GitOps-managed configuration and deployment reconciliation through Argo CD. Adapted CI container-image distribution to the internal Nexus registry in restricted-egress environments; validated image availability before changes to delivery workflows.</li>
+<li><strong>Database HA and incident recovery.</strong> Operate PostgreSQL with Patroni, etcd, HAProxy and Keepalived. Following a datacenter fault, diagnosed timeline divergence on the returning member, recovered and rejoined it while the surviving members maintained database availability. Verified streaming replication and standby catch-up rather than assuming that service startup meant recovery was complete.</li>
+<li><strong>WAL archive growth.</strong> Investigated PostgreSQL disk pressure and isolated retained WAL archives from the active database files. Recovered disk capacity through a fresh full backup and controlled pgBackRest expiration; checked cluster health without a database restart or failover.</li>
+<li><strong>Certificates and restricted-egress recovery.</strong> Renewed RKE2 certificates without a service outage using pre-change checks, snapshot preparation, rolling restarts and post-change validation. Recovered Argo CD and Cilium/Hubble using approved offline image handling and pull-policy/certificate corrections. Configured automated Hubble certificate rotation and verified component health.</li>
+<li><strong>Observability and security.</strong> Integrated Prometheus, Grafana, Alertmanager and Elastic monitoring with the client’s SOC/FMS through SNMP OID/MIB mapping, traps and PromQL alert tuning. Reviewed deployed ingress controller versions and admission webhook settings against security advisories.</li>
+<li><strong>Ingress migration planning.</strong> Audited ingress-nginx configuration and prepared a staging-first migration plan to Traefik. Identified ingress behaviour, TLS, monitoring, application validation, image availability and rollback as prerequisites before estimating the production rollout. Migration is planned, not represented as delivered.</li>
+<li><strong>Recovery design and handover.</strong> Prepared multi-datacenter recovery procedures for Kubernetes, databases, delivery tooling and frontend services, including backups, promotion, fencing, failback, smoke tests and recovery drills. Documented design assumptions, network and firewall requirements, MOPs and RCAs; recovery objectives depend on client agreement and validation.</li>
 </ul>
 </article>
 <article class="project" id="support">
 <div class="project-head">
-<h4>Production support across client platforms</h4>
+<h4>Cross-platform production troubleshooting</h4>
 <span class="project-note">Ongoing production support</span>
 </div>
-<p class="context">Support legacy and newer platforms alongside new infrastructure delivery. Investigate faults across applications, operating systems, Kubernetes, databases, networks and external services.</p>
+<p class="context">Investigate failures across applications, Linux, Kubernetes, databases, networks and external systems. Coordinate evidence and remediation across teams responsible for different layers.</p>
 <ul>
-<li><strong>Fault isolation.</strong> Work with client infrastructure and application teams, internal developers, and vendors including Cisco, F5, Google and Oracle/WDN. Correlate logs, metrics, packet captures and network evidence to identify the failing layer, then coordinate the next action with the team responsible for it.</li>
-<li><strong>Production troubleshooting.</strong> Troubleshoot ingress, DNS/TLS, VPNs, firewalls/NAT, worker networking, pod failures, traffic bursts and external API paths. Advise developers on deployment assumptions, connection pools, resource allocation, access dependencies and operational risk.</li>
-<li><strong>External API and mTLS integrations.</strong> Investigated OCR/Google API connectivity failures using DNS, TCP reset/retransmission and firewall evidence. Configured and debugged national-ID/eSIM mTLS integrations through certificate conversion, Kubernetes TLS/CA secrets, OpenSSL, curl and server-side validation.</li>
+<li><strong>Fault isolation.</strong> Use logs, metrics, packet captures and service-level tests to distinguish application errors from DNS, TLS, routing, NAT, firewall and upstream-service failures. Work with client infrastructure/application teams, developers and vendors including Cisco, F5, Google and Oracle/WDN.</li>
+<li><strong>External APIs and mTLS.</strong> Investigated OCR and external Google API connectivity failures using DNS, TCP retransmission/reset and firewall evidence. Configured and debugged certificate conversion, Kubernetes TLS/CA secrets and client authentication for identity and eSIM integrations using OpenSSL, curl and server-side checks.</li>
+<li><strong>Kubernetes and resource troubleshooting.</strong> Diagnosed scheduling failures by checking node selection, affinity and available capacity; investigated readiness and liveness probe failures using pod events and application logs. Advise application teams on resource requests, deployment assumptions, connection pools, access dependencies and operational risk.</li>
+<li><strong>Observability and storage operations.</strong> Traced filesystem pressure to application logs, recovered capacity and configured log and metric stream retention in Elasticsearch. Evaluate long-term metrics retention separately from log indexing, taking storage capacity and operational cost into account.</li>
 </ul>
 </article>
-<article class="project" id="sra">
+<article class="project" id="registration-platform">
 <div class="project-head">
-<h4>Ncell SRA — SIM registration and agent enrollment</h4>
-<span class="project-note">Production messaging, integrations and operations</span>
+<h4>Telecom registration platform — event streaming and operations</h4>
+<span class="project-note">Production support; Kafka staging delivery</span>
 </div>
-<p class="context">Support the infrastructure for enrollment, KYC, SIM/customer registration and pack purchases. Delivered the Kafka integration for SRA-to-DMS events.</p>
+<p class="context">Infrastructure support for telecom registration and enrollment, with a staging event-streaming platform for integration with the distribution system.</p>
 <ul>
-<li><strong>Kafka delivery.</strong> Implemented a six-node Kafka/KRaft platform with Ansible: three dedicated controllers and three dedicated brokers. Configured the controller quorum, broker-only client access, SCRAM-SHA-512 users and scoped ACLs. Disabled unwanted topic auto-creation and configured the transaction topic with six partitions, RF3 and min-ISR2.</li>
-<li><strong>Failure testing.</strong> Verified controller quorum, authenticated producer-to-consumer delivery, ACL behavior, ISR/replica health and idempotent Ansible reruns. Tested standby and active controller failures, broker failure and recovery, including acks=all delivery with one broker down. Confirmed full ISR restoration after recovery and added exporters and monitoring for ongoing operations.</li>
-<li><strong>Redis operations.</strong> Operate hardened Redis with RDB/AOF persistence, metrics, dashboards and health checks. Assess Sentinel and live-replication options separately for HA. Resolve application-to-Redis connectivity from Kubernetes nodes and pods, coordinate firewall access, and inspect key-prefix counts to help the application team understand stored data.</li>
-<li><strong>Storage recovery.</strong> Reclaimed an unused 3 TB persistent volume on the earlier DTE-hosted SRA enrollment platform, preserving existing storage capacity for reuse.</li>
+<li><strong>Kafka/KRaft delivery.</strong> Implemented a six-node staging Kafka/KRaft platform using Ansible, with dedicated controllers and brokers. Configured authenticated client access, SCRAM-SHA-512 users, scoped ACLs, replicated topics and minimum in-sync replica requirements; disabled unwanted automatic topic creation.</li>
+<li><strong>Failure and access testing.</strong> Verified controller quorum, authenticated producer-to-consumer delivery, ACL behaviour and replica health. Tested controller and broker failure/recovery, including acknowledgements with a broker unavailable, and verified ISR restoration. Checked idempotent Ansible reruns and added exporters/monitoring.</li>
+<li><strong>Redis operations.</strong> Operate hardened Redis with RDB/AOF persistence, metrics and health checks. Troubleshoot application connectivity from Kubernetes nodes and pods, coordinate firewall access and inspect key-prefix counts with developers. Assess Sentinel and live-replication alternatives separately from the existing deployment.</li>
+<li><strong>Storage and operational recovery.</strong> Reclaimed unused persistent storage from the earlier enrollment platform. Investigate pod scheduling, health probes, application log growth and related infrastructure incidents with the application teams.</li>
 </ul>
 </article>
 <article class="project" id="ai">
@@ -408,73 +413,71 @@
 <h4>AI platform architecture and self-hosted inference</h4>
 <span class="project-note">Working PoC; retrieval and business integrations planned</span>
 </div>
-<p class="context">Built the infrastructure and service design for the application team’s AI PoC. The agreed three-week plan covers informational retrieval, voice services and later authorized customer actions.</p>
+<p class="context">Built the infrastructure and service design for the application team’s AI PoC. The agreed phased plan covers informational retrieval, voice services and later authorized customer actions.</p>
 <ul>
-<li><strong>Service design.</strong> Agreed the PoC scope with the CEO and developers. Defined separate responsibilities for inference, the developer gateway, persistent sessions, artifact storage, memory, embeddings/vector retrieval, RAG, guardrails and tool contracts. Kept developer API identity separate from future customer identity and authorization to business resources.</li>
+<li><strong>Service design.</strong> Agreed the PoC scope with management and developers. Defined separate responsibilities for inference, the developer gateway, persistent sessions, artifact storage, memory, embeddings/vector retrieval, RAG, guardrails and tool contracts. Kept developer API identity separate from future customer identity and authorization to business resources.</li>
 <li><strong>Developer access to inference.</strong> Implemented a self-hosted GPU/vLLM stack behind a PostgreSQL-backed LiteLLM gateway. Developers use an OpenAI-compatible API and stable model aliases with persistent user/team keys; backend model credentials and direct vLLM access remain private.</li>
 <li><strong>TLS and administration.</strong> Configured Nginx TLS ingress, trusted public certificates, private backend/database bindings and individual administrator accounts. Verified onboarding and persistence across restarts before disabling bootstrap login. Key administration supports listing, checking, blocking, unblocking and explicit rotation; valid identities persist across reruns.</li>
 <li><strong>Gateway controls.</strong> Required all inference requests to pass through LiteLLM, with caller authentication, model restrictions, input/output policy checks and request traceability. Disabled unsafe streaming paths in the PoC. Added Supervisor process management, readiness checks and logging controls that exclude credentials and payloads. Defined rate and concurrency policies for users and teams.</li>
-<li><strong>Orchestration and scoped tools.</strong> Built a Go/Google ADK root orchestrator with security and knowledge specialists. Verified live delegation and tool selection against a bounded telecom fixture, including allowlisted customer sections, package filtering and offers. Tested denied fields, invalid inputs, malformed fixtures and TLS/auth behavior; ran Go vet and Linux/Windows builds.</li>
+<li><strong>Orchestration and scoped tools.</strong> Built a Go/Google ADK root orchestrator with security and knowledge specialists. Verified live delegation and tool selection against a bounded sample telecom dataset, including allowlisted fields, package filtering and offers. Tested denied fields, invalid inputs, malformed fixtures and TLS/auth behavior; ran Go vet and Linux/Windows builds.</li>
 <li><strong>Planned memory and retrieval services.</strong> Planned separate session, artifact and memory services, an internal embedding model and vector database, and restricted document retrieval through the developer gateway. These services and business/MCP integrations remain planned work. The implemented PoC demonstrates inference, gateway access and agent/tool delegation.</li>
-<li><strong>Planned application and voice integrations.</strong> Planned to use the platform for the Spice chatbot. STT/TTS, customer-authorized actions and AI routing into FusionPBX/IVR for a call centre are later phases. The standalone telephony PoC is described below.</li>
+<li><strong>Planned application and voice integrations.</strong> Planned to use the platform for a customer-facing chatbot. STT/TTS, customer-authorized actions and AI routing into FusionPBX/IVR for a call centre are later phases. The standalone telephony PoC is described below.</li>
 </ul>
 </article>
-<article class="project" id="famclub">
+<article class="project" id="communications-platform">
 <div class="project-head">
-<h4>FAM CLUB — Messaging and calling platform</h4>
-<span class="project-note">PoC/MVP infrastructure; backend deployment in progress</span>
+<h4>Messaging and calling platform — cloud and carrier integration</h4>
+<span class="project-note">PoC/MVP delivery; ongoing application integration</span>
 </div>
-<p class="context">Implemented cloud infrastructure, deployment pipelines and SIP integrations for a family messaging and calling platform. Adapted the deployment to the MVP budget and operating requirements.</p>
+<p class="context">Implemented cloud infrastructure, deployment pipelines and carrier SIP integration for a messaging and calling product. Revised the deployment model to fit the MVP budget.</p>
 <ul>
-<li><strong>Application and media architecture.</strong> Worked with developers and telco teams on Matrix/Synapse, MAS/OIDC, custom backends, LiveKit SFU/SIP, WebRTC, Redis, PostgreSQL/Aurora, Coturn and Sygnal push notifications across AWS and Oracle PCA. Mapped SBC, firewall, backend and media traffic paths into the design and evaluated messaging alternatives including MongooseIM.</li>
-<li><strong>AWS infrastructure.</strong> Provisioned the Terraform-based managed-service design with ECS/ECR, ALB/NLB, Aurora PostgreSQL, ElastiCache/Valkey, Route 53, ACM, S3, SES/SNS and CloudWatch. Included Client VPN, IAM, Secrets Manager, SSM and VPC endpoints for private access and service permissions.</li>
-<li><strong>ECS delivery.</strong> Implemented GitLab CI for image builds, database migrations, task-definition registration, ECS rollout and log verification.</li>
-<li><strong>MVP deployment.</strong> Adapted the managed-service design to a smaller EC2 MVP. Configured PostgreSQL, Redis and MongooseIM/XMPP on the application host while retaining a separate media node. Coordinated DNS/hosted-zone delegation and domain changes with the application deployment.</li>
-<li><strong>MongooseIM integration.</strong> Operate a pinned MongooseIM container with persistent configuration, data and logs, a runtime configuration renderer and systemd service management. Compiled and deployed the developer-supplied custom Erlang group-chat webhook module.</li>
-<li><strong>Backend deployment in progress.</strong> Building an EC2 backend deployment process for a protected branch, using a dedicated runner and hardened UBI-based containers. The design deploys immutable images locally and includes preflight checks, migrations, health checks and rollback. Containers use a read-only root filesystem, dropped capabilities, no-new-privileges and bounded logs, behind a loopback Nginx proxy. Final backend deployment remains in progress.</li>
-<li><strong>S3 access through IAM.</strong> Created the application S3 bucket and tested access through the EC2 IAM instance role. Prepared role-based object access for the backend deployment, using the default credential chain to avoid embedding long-lived AWS keys.</li>
-<li><strong>Calling tests and SIP support.</strong> Validated room-to-PSTN, PSTN-to-room and multi-party calls across local, cross-telco, international and landline scenarios. Troubleshoot SIP signaling, RTP/UDP media, E.164 number formatting, codecs, dispatch, firewall ACLs and public/private SDP. Resolve shared-SBC routing between staging, production and MVP environments so calls reach the intended SIP service.</li>
-<li><strong>Capacity testing.</strong> Built a synthetic LiveKit harness for 300 one-way rooms with 600 participant processes. Diagnosed an Nginx connection limit and completed a controlled run with 300/300 rooms, 600/600 published tracks and zero failed rooms or processes. Recorded CPU/network behavior and resource usage to separate load-generator limits from SFU capacity. Added persistent logging/rotation and tuned Linux socket/network limits. The result applies to the tested synthetic workload and conditions.</li>
+<li><strong>Application and media design.</strong> Worked with developers and telecom teams on Matrix/Synapse, MAS/OIDC, LiveKit SFU/SIP, WebRTC, Redis, PostgreSQL/Aurora, Coturn and Sygnal. Mapped application, SBC, firewall and media paths across AWS and private-cloud environments; evaluated MongooseIM as a messaging alternative.</li>
+<li><strong>Managed-service PoC.</strong> Provisioned AWS infrastructure with Terraform: ECS/ECR, ALB/NLB, Aurora PostgreSQL, ElastiCache/Valkey, Route 53, ACM, S3, SES/SNS and CloudWatch. Configured IAM, Secrets Manager, SSM, Client VPN and VPC endpoints. Automated image builds, migrations, task registration, ECS rollout and log verification using GitLab CI.</li>
+<li><strong>Cost-aware MVP redesign.</strong> Reworked the managed-service design into a smaller EC2-based deployment with separate application and media workloads. Configured PostgreSQL, Redis and MongooseIM/XMPP; migrated DNS delegation to Route 53 and verified records against authoritative nameservers. Explained cost, service isolation and operational trade-offs to the team.</li>
+<li><strong>Application delivery and messaging.</strong> Implemented GitLab CI workflows for the EC2 MVP, including container delivery, runtime configuration and protected secrets. Maintain pinned MongooseIM containers with persistent configuration, data and logs; compiled and deployed the developer-supplied Erlang group-chat webhook module. Validated S3 object access through EC2 IAM instance roles rather than embedding long-lived AWS keys.</li>
+<li><strong>Carrier-hosted SIP integration.</strong> Deployed and configured LiveKit SIP on carrier-hosted infrastructure and integrated it with the AWS-hosted LiveKit SFU. Coordinated SBC routing, SIP signaling and RTP media paths with telecom and application teams. Validated inbound and outbound PSTN calls within the supported carrier network and documented the architecture. Troubleshot E.164 formatting, codecs, dispatch, firewall policies and SDP issues.</li>
+<li><strong>Synthetic media load testing.</strong> Built a LiveKit load harness for concurrent one-way rooms and participant processes; tracked published media tracks, room completion, CPU and network utilization. Isolated failed connections to an Nginx worker connection limit, tuned the limit and verified all rooms and media tracks connected in the final controlled run. The result applies to the tested synthetic workload, not a general production capacity guarantee.</li>
 </ul>
 </article>
-<article class="project" id="cloudsuite">
+<article class="project" id="hosting-platform">
 <div class="project-head">
-<h4>Ncell CloudSuite — Hosting, billing and integrations</h4>
-<span class="project-note">Delivered platform; ongoing development and administration</span>
+<h4>Telecom hosting and billing platform — customer and enterprise integration</h4>
+<span class="project-note">Delivered platform; ongoing engineering and administration</span>
 </div>
-<p class="context">Designed and implemented a WiseCP/Plesk/CloudLinux hosting platform on Oracle PCA. Continue developing and supporting its customer, billing and enterprise integrations.</p>
+<p class="context">Designed and implemented a WISECP/Plesk/CloudLinux hosting and billing platform on Oracle PCA. Work includes hosting operations, customer workflows, billing, security and partner integration.</p>
 <ul>
-<li><strong>Project planning and coordination.</strong> Converted the client’s scope into phased plans, sprint and daily tasks, ownership trackers, risks, dependencies and change notes. Completed Sprint 1 ahead of schedule. Coordinate infrastructure, application, billing, payment, SMS, banking-partner and internal teams on access, public IP requirements, cross-datacenter constraints, testing and release.</li>
-<li><strong>Hosting and customer workflows.</strong> Implemented and tested service plans, Plesk/CloudLinux configuration, WiseCP frontend/theme changes, provisioning, KYC, checkout, billing, DNS/TLS, SMTP and WAF routing and integrations. Continue administration, upgrades and troubleshooting. Completed a Plesk upgrade and checked the LSAPI custom-template/runtime configuration.</li>
-<li><strong>Payments and SMS.</strong> Developed and tested Fonepay dynamic QR and card-payment integrations, plus SMS modules. Coordinated partner testing and issue resolution so payment and notification behavior could be validated across the involved systems.</li>
-<li><strong>SAP/SFTP handoffs.</strong> Implemented controlled inbound and outbound file exchange, private runtime storage, retention rules and processing requirements, separate from the public web layer. Created an OS-level tunnel where required by the network topology and coordinated routing and access.</li>
-<li><strong>Enquiry and registration features.</strong> Developed and QA-tested the package-enquiry/callback workflow using native WiseCP CAPTCHA, contact and notification mechanisms. Deployed and verified the Namecheap WHOIS-contact validation hook, including code identity, syntax, permissions and SELinux checks.</li>
-<li><strong>Monthly SAP reporting.</strong> Developed and tested monthly SAP reporting for Gregorian/AD and Bikram Sambat/BS periods. Implemented period-boundary handling, duplicate/rerun protection, persistent snapshots, partial-recipient retries and empty-month reports. Kept monthly output private, applied retention and scheduling rules, and preserved existing financial calculations and daily/SFTP behavior. Validated reporting logic with fixtures and spreadsheet-output simulation.</li>
-<li><strong>Release verification and support.</strong> Check package and file hashes before applying a candidate to live code, then use isolated verification for the intended change. Review vendor patches, order/account issues and origin/WAF/DNS/email ownership with the responsible teams. Give new hires troubleshooting guidance and operating documentation.</li>
-<li><strong>Capacity and expansion.</strong> Reviewed resource use through PromQL before recommending expansion options. Compared scaling the existing hosting node with adding a Plesk node and distributing service plans across nodes. Identified the operating requirements and client decisions needed for each option.</li>
-<li><strong>Recovery responsibilities.</strong> Planned cold-standby recovery for Plesk, WiseCP and PostgreSQL using daily backups, restore validation and a proposed 24-hour RTO/RPO. Separated application/OS recovery from client-owned infrastructure, DNS/IP/routing/WAF cutover and fencing responsibilities.</li>
+<li><strong>Planning and coordination.</strong> Translated client scope into phased plans, sprint tasks, ownership, risks and dependencies. Completed the initial sprint ahead of schedule; coordinate access, cross-environment constraints, testing and delivery across infrastructure, billing, payment, SMS, banking and application teams.</li>
+<li><strong>Hosting and customer workflows.</strong> Implemented service plans, Plesk/CloudLinux configuration, WISECP frontend changes, provisioning, KYC, checkout, DNS/TLS, SMTP and WAF integration. Maintain the platform and troubleshoot service-plan, provisioning, account and domain issues; completed Plesk upgrade and checked its LSAPI custom-template/runtime configuration.</li>
+<li><strong>Security and runtime maintenance.</strong> Patched PHP across the billing and shared-hosting platforms; verified a vendor backport for a legacy PHP runtime and checked active PHP-FPM handlers. Hardened Apache response headers and validated rejection of distrusted certificate chains. Work with the responsible teams on WAF/origin access and trusted client-IP forwarding.</li>
+<li><strong>Payments, SMS and registration.</strong> Developed and tested Fonepay dynamic QR, card-payment and SMS integrations, plus a package-enquiry/callback workflow using native WISECP contact, CAPTCHA and notification mechanisms. Deployed WHOIS-contact validation with syntax, permissions and SELinux checks.</li>
+<li><strong>Enterprise file exchange.</strong> Implemented controlled SAP/SFTP exchange with private runtime storage, retention and processing boundaries separate from the public web layer. Configured carrier connectivity using OS-level IPsec where required and coordinated routing and access.</li>
+<li><strong>Financial reporting.</strong> Developed SAP-compatible payment and post-tax reports for Gregorian and Bikram Sambat reporting periods. Implemented explicit period boundaries, financial precision, persistent snapshots, duplicate/rerun protection, partial-recipient retries, empty-month handling and retention. Validated financial/reporting logic with fixtures and spreadsheet-output simulation while preserving daily exchange behaviour.</li>
+<li><strong>Provisioning recovery.</strong> Restored a suspended hosting service after a duplicate order blocked provisioning. Reconciled the billing-system orders with the existing Plesk subscription, reactivated service and verified HTTPS reachability.</li>
+<li><strong>Release and capacity management.</strong> Check code/package identity and validate intended changes in isolation before live application. Review vendor patches, operational metrics and capacity expansion options, including scaling an existing hosting node versus distributing service plans across additional nodes.</li>
+<li><strong>Recovery planning.</strong> Proposed cold-standby recovery for hosting, billing and database services, including backup/restore, validation, DNS/IP/WAF cutover and fencing. Separate application/OS recovery responsibilities from client-owned infrastructure and network cutover.</li>
 </ul>
 </article>
-<article class="project" id="digipay">
+<article class="project" id="payment-platform">
 <div class="project-head">
-<h4>DigiPay — Wallet infrastructure and security</h4>
-<span class="project-note">Architecture and implementation; recovery dependencies under review</span>
+<h4>Payment infrastructure — wallet and aggregator systems</h4>
+<span class="project-note">Architecture and implementation; recovery design under review</span>
 </div>
-<p class="context">Design wallet infrastructure across environments, rack layouts and hardware firewalls, alongside partner connectivity. Work with the client, application vendor and partners on implementation and recovery dependencies.</p>
+<p class="context">Design payment infrastructure across application environments, network/security layers and partner integrations. Coordinate requirements and implementation with client and application teams.</p>
 <ul>
-<li><strong>Environment and firewall design.</strong> Develop SIT/UAT, production and DR designs across rack layout, environment separation, sizing, DNS, VPN/VPC, public access, load balancing, databases and firewall paths. Explain diagrams and assumptions in client meetings, then resolve gaps and responsibilities with the teams that own each layer.</li>
-<li><strong>Partner connectivity.</strong> Implement and troubleshoot FortiGate/FortiWeb paths for partner banks, Ncell internal systems and payment providers. Configure IPsec/IKE, traffic selectors, source/destination scope, routing/NAT and service-specific policies. Validate connectivity across application, WAF, firewall and network layers.</li>
-<li><strong>Controlled egress.</strong> Added FQDN-based HTTPS access for payment providers and controlled Nginx/FortiGate access to object storage while preserving unrelated payment policies. Use packet/log evidence to diagnose remote-peer and IKE failures and validate both ends of the tunnel.</li>
-<li><strong>Database implementation.</strong> Configured PostgreSQL primary/standby physical asynchronous streaming replication on Oracle Linux. Set up dedicated data storage, SCRAM authentication, checksums and required extensions, SELinux rules and custom ports, private credential generation and standby bootstrap. Verified streaming replication and recovery behavior.</li>
-<li><strong>Availability and migration planning.</strong> Work with the vendor and client on database/application failover scenarios, recovery responsibilities and firewall migration. Map partner-bank and Ncell tunnel/policy dependencies, sequence changes and coordinate validation with the teams that own each integration.</li>
+<li><strong>Wallet environment design.</strong> Developed SIT/UAT, production and DR infrastructure designs covering rack layout, compute, segmentation, DNS, VPN, public access, load balancing, databases and firewalls. Explain assumptions, dependencies and operational responsibility to clients and developers.</li>
+<li><strong>Aggregator requirements and sizing.</strong> Produced infrastructure requirements and capacity plans for a payment aggregator, separating development, merchant sandbox, staging and production needs. Mapped transaction/API services, partner connectors, settlement and reporting workloads, identity, API gateway, data storage and observability to infrastructure requirements. Compared availability, resource sizing and operational constraints; recovery scope requires client decisions.</li>
+<li><strong>Partner connectivity and controlled egress.</strong> Implement and troubleshoot FortiGate/FortiWeb paths for banking, carrier and payment-provider integrations. Configure IPsec/IKE, traffic selectors, routing/NAT and scoped policies; investigate tunnel negotiation, remote-peer and connectivity failures using packet and firewall evidence. Implement controlled HTTPS/object-storage egress while preserving unrelated payment policies.</li>
+<li><strong>Database implementation.</strong> Configured PostgreSQL primary/standby physical asynchronous streaming replication on Oracle Linux with dedicated data storage, SCRAM authentication, checksums, required extensions and SELinux configuration. Validated standby bootstrap, streaming replication and recovery behaviour.</li>
+<li><strong>Database and NAS recovery recommendations.</strong> Prepared options for inter-datacenter database and NAS replication, separating local availability from asynchronous DR replication, promotion criteria and recovery objectives. Identify data scope, storage replication method, failover ownership and validation requirements before implementation. These are recommendations, not completed DR deployment.</li>
+<li><strong>Change coordination.</strong> Map partner connectivity and firewall migration dependencies, sequence changes and coordinate validation with the teams responsible for each integration.</li>
 </ul>
 </article>
 <a class="back-link" href="#work">Back to project index</a></section>
 <section class="project-group" id="architecture" aria-labelledby="architecture-heading"><h3 id="architecture-heading">Architecture proposals and assessments</h3>
-<article class="project" id="source2pay">
+<article class="project" id="procurement-platform">
 <div class="project-head">
-<h4>Source2Pay — Procurement platform architecture</h4>
-<span class="project-note">Design agreed; preparing implementation</span>
+<h4>Procurement platform — infrastructure architecture</h4>
+<span class="project-note">Design agreed; implementation preparation</span>
 </div>
 <p class="context">Designed a procurement platform with external supplier access, internal and administrative workflows, Node.js services, document/PDF processing, SAP exchange and audit requirements. Refined the design with the client and application team before implementation.</p>
 <ul>
@@ -485,24 +488,23 @@
 <li><strong>Recovery and expansion.</strong> Planned backups, recovery and expansion separately from local HA. The backup strategy and destination, frontend termination and migration dependencies require agreement before go-live. Implementation preparation is underway.</li>
 </ul>
 </article>
-<article class="project" id="staas">
+<article class="project" id="storage-service">
 <div class="project-head">
-<h4>STaaS — Ceph storage-as-a-service architecture</h4>
+<h4>Storage-as-a-service — Ceph architecture</h4>
 <span class="project-note">Architecture proposal and client presentation</span>
 </div>
-<p class="context">Designed a Ceph storage service and revised its scale to fit the client’s budget. The proposals cover data protection, failure domains, network access and expansion.</p>
+<p class="context">Designed a proposed Ceph storage service and revised its scale to fit budget. Compared data protection, sellable capacity, failure domains, network access and expansion.</p>
 <ul>
-<li><strong>Initial service design.</strong> Proposed a 30 PB raw Ceph platform for S3, CephFS and NFS using enterprise SAS SSD/NVMe. The design uses EC 4+2 for the capacity tier, three-way replicated NVMe for metadata, indexes, logs and small latency-sensitive data, and a 20% operating reserve.</li>
-<li><strong>Capacity and hardware sizing.</strong> Calculated replication and EC 4+2/8+4 overhead. After reserve, the initial 30 PB baseline yields about 8 PB sellable with three-way replication or 16 PB with EC 4+2. Compared roughly 82 nodes with 24×15.36 TB SAS SSD against 41 nodes with 24×30.72 TB NVMe, accounting for rack density, power/cooling, switch ports and CRUSH failure domains.</li>
-<li><strong>Service roles and access.</strong> Sized OSD/data, MON, MGR, MDS, RGW and NFS-Ganesha roles separately. Designed public S3 access, VPN-only NFS access, integration and administration paths. The proposal includes HAProxy/ECMP/BGP-anycast concepts, a 100/200 GbE service fabric, isolated recovery/replication traffic and out-of-band administration.</li>
-<li><strong>Revised capacity plan.</strong> Revised the design for at least 300 TB of sellable capacity using 10 data nodes across three racks, rack-aware EC 4+2 and separate metadata/control/RGW roles. The 614.40 TB raw baseline becomes 409.60 TB after EC and about 327.68 TB sellable after reserve. Disk expansion would increase sellable capacity to roughly 409.60 TB.</li>
-<li><strong>Client presentation.</strong> Produced detailed proposals and diagrams covering service roles, protection arithmetic, metadata tiers, rack failure behavior, network fabrics, recovery and staged expansion. Explained how each choice affected usable capacity, resilience and cost, while treating local availability and site-level DR as separate decisions.</li>
+<li><strong>Service design.</strong> Proposed S3, CephFS and NFS services using enterprise SSD/NVMe. Evaluated erasure-coded capacity tiers and three-way replicated metadata, indexes, logs and latency-sensitive workloads; included an operating reserve.</li>
+<li><strong>Capacity model.</strong> Compared replication and erasure coding (EC 4+2 and 8+4). For example, with a 20% operating reserve, three-way replication yields about 26.7% of raw capacity, while EC 4+2 yields about 53.3% before other overheads. Used these relationships to translate raw hardware into sellable capacity and compare storage density, rack placement, power, cooling and network ports.</li>
+<li><strong>Service roles and network design.</strong> Sized OSD/data, MON, MGR, MDS, RGW and NFS-Ganesha roles separately. Evaluated public object access, restricted file access, HAProxy/ECMP/BGP-anycast concepts, service and recovery fabrics and out-of-band administration. Modelled CRUSH failure domains and rack-aware placement.</li>
+<li><strong>Revised proposal.</strong> Reworked the initial multi-petabyte concept into a smaller staged capacity plan. Recalculated raw, protected and sellable capacity, separated metadata/control/service roles and defined expansion options. Presented trade-offs around service resilience, rack failures, recovery traffic and cost. This was design work, not a deployed Ceph cluster.</li>
 </ul>
 </article>
-<article class="project" id="wfms">
+<article class="project" id="workforce-platform">
 <div class="project-head">
-<h4>Ncell WFMS — Workforce Management System</h4>
-<span class="project-note">GCP proposal; awaiting client approval</span>
+<h4>Workforce management platform — GCP architecture</h4>
+<span class="project-note">Proposal; awaiting client approval</span>
 </div>
 <p class="context">Proposed a lean GCP architecture and cost model for the workforce-management application.</p>
 <ul>
@@ -521,9 +523,9 @@
 <li><strong>Access controls and rollout plan.</strong> Defined RBAC, Vault-backed secrets, approvals and security boundaries. Planned staged adoption and migration through reusable templates and Argo CD ApplicationSets, with explicit Kubernetes ownership and support responsibilities.</li>
 </ul>
 </article>
-<article class="project" id="dte">
+<article class="project" id="legacy-platform">
 <div class="project-head">
-<h4>Ncell DTE replacement</h4>
+<h4>Legacy container platform replacement</h4>
 <span class="project-note">RFP assessment presented; implementation paused</span>
 </div>
 <p class="context">Assessed modernization of a legacy container platform against the client’s RFP, including migration, deployment tooling and operating requirements.</p>
@@ -532,10 +534,10 @@
 <li><strong>Supporting toolchain.</strong> Assessed CI, secrets, security scanning, registries, GitOps, service networking and monitoring. Options included GitLab, Vault, OWASP Dependency-Check, SonarQube, Trivy, Harbor/Nexus, Argo CD, Istio/Cilium, Prometheus/Grafana/Alertmanager and ELK/Loki with Logstash/Promtail. These were proposal options; implementation remains paused.</li>
 </ul>
 </article>
-<article class="project" id="corecollective">
+<article class="project" id="gym-saas">
 <div class="project-head">
-<h4>Core Collective — Gym SaaS</h4>
-<span class="project-note">AWS architecture and client consultation</span>
+<h4>Gym SaaS — AWS architecture</h4>
+<span class="project-note">Architecture and client consultation</span>
 </div>
 <p class="context">Contributed to AWS architecture and cost estimates, and discussed the design with the client.</p>
 <ul>
@@ -543,14 +545,22 @@
 <li><strong>Cost and operating responsibilities.</strong> Used architecture diagrams and AWS cost estimates to compare managed and dedicated components against the startup’s scale, budget, security requirements and what the team could operate.</li>
 </ul>
 </article>
-<article class="project" id="cheers">
+<article class="project" id="azure-assessment">
 <div class="project-head">
-<h4>Cheers — Azure platform assessment</h4>
-<span class="project-note">Azure assessment; existing VM retained</span>
+<h4>SaaS — Azure platform assessment</h4>
+<span class="project-note">Assessment; existing VM retained</span>
 </div>
 <p class="context">Assessed whether moving from a single VM to a container and CI/CD platform would justify its cost and operating overhead.</p>
 <ul>
 <li><strong>Client decision.</strong> Compared Azure container, Cosmos DB and Azure DevOps/CI/CD options, explained the service and cost trade-offs, and helped the client evaluate the migration. The client chose to retain the simpler VM architecture.</li>
+</ul>
+</article>
+<article class="project" id="vpn-mfa">
+<div class="project-head"><h4>Enterprise VPN MFA migration</h4><span class="project-note">Technical assessment; migration planning</span></div>
+<p class="context">Evaluated replacement MFA options for an enterprise remote-access VPN environment with existing Cisco AnyConnect/FTD, ISE, RADIUS and Active Directory integration.</p>
+<ul>
+<li><strong>Integration alternatives.</strong> Assessed how replacement MFA providers would fit the existing authentication chain and remote-access architecture, taking account of dependencies, identity flow and migration impact.</li>
+<li><strong>Selected direction.</strong> Presented Cisco Duo RADIUS Authentication Proxy as the selected integration direction for migration planning. Coordinate architecture and vendor inputs; production rollout is not claimed.</li>
 </ul>
 </article>
 <a class="back-link" href="#work">Back to project index</a></section>
@@ -566,12 +576,13 @@
 <li><strong>GitLab upgrades and recovery.</strong> Completed multiple self-hosted GitLab upgrades. Recovered a failed PostgreSQL migration involving an existing sequence/table object without rebuilding the instance. Checked service readiness and verified that background migrations had completed before proceeding. Maintain trusted-proxy configuration and troubleshoot interruptions during package updates and restarts.</li>
 <li><strong>Automation.</strong> Write Go utilities for HAProxy/platform tasks, Python VPN workflows and Bash/OCI CLI scripts for HAProxy failover, Patroni-leader VIP reassignment, DNS switching, health checks and administration. Automate Nginx routing where required by internal services.</li>
 <li><strong>Carrier connectivity.</strong> Configured Linux IPsec and scoped NAT for telco connectivity. Resolved overlapping-address constraints and validated packet paths across the integration.</li>
-<li><strong>Documentation and handover.</strong> Provide new hires and developers with access instructions, documentation, runbooks and troubleshooting guidance for the existing platforms.</li>
+<li><strong>Runtime and virtualization maintenance.</strong> Applied Java runtime updates for internal Elasticsearch, SonarQube and Nexus services. Diagnose guest virtual CPU compatibility and storage allocation issues on Proxmox, validating the required CPU features and filesystem capacity.</li>
+<li><strong>Documentation and handover.</strong> Onboard new engineers and guide project handovers with SOPs, architecture walkthroughs, access instructions and troubleshooting guidance.</li>
 </ul>
 </article>
-<article class="project" id="rbm">
+<article class="project" id="banking-infrastructure">
 <div class="project-head">
-<h4>Banking infrastructure — Client systems support</h4>
+<h4>Banking infrastructure — client systems support</h4>
 <span class="project-note">Infrastructure implementation and support</span>
 </div>
 <p class="context">Supported banking and internal-system infrastructure, including deployment tools and recovery.</p>
@@ -579,9 +590,9 @@
 <li><strong>Implementation and recovery.</strong> Deployed Nexus, configured PostgreSQL primary/replica replication, implemented Apache failover/DR and DNS-switching scripts, and applied CIS hardening. Supported Docker, Nginx/Apache HTTPD, SonarQube and Apache Superset components.</li>
 </ul>
 </article>
-<article class="project" id="pms">
+<article class="project" id="performance-management">
 <div class="project-head">
-<h4>PMS — Performance-management workload</h4>
+<h4>Performance management workload</h4>
 <span class="project-note">Database setup and hardening</span>
 </div>
 <p class="context">Set up PostgreSQL primary/replica, applied CIS hardening and configured Docker-based components for the performance-management workload.</p>
@@ -639,15 +650,28 @@
 <p class="role-summary">Completed lab work and gained production-support experience with Kubernetes/Argo CD/Helm deployments, HAProxy/Nginx, ELK/Loki, Linux administration, CIS hardening, Vault and deployment troubleshooting.</p>
 </article>
 </section>
+<section id="independent" aria-labelledby="independent-heading">
+<h2 id="independent-heading">Independent engineering</h2>
+<article class="project" id="developer-platform">
+<div class="project-head"><h3>Internal developer platform — governed application delivery</h3><span class="project-note">Independent project; implementation and validation ongoing</span></div>
+<p class="context">Developing a Go/React platform for self-service application onboarding and governed deployment using GitLab, Keycloak, Helm, Argo CD and Kubernetes. This is independent implementation work, distinct from the employer-side developer-platform proposal above.</p>
+<ul>
+<li><strong>Application onboarding and workflow execution.</strong> Implemented durable workflows with retries and GitLab access reconciliation to make multi-step delivery tasks recoverable and reduce inconsistent access state.</li>
+<li><strong>Release controls.</strong> Added approval handling and immutable release history for promotion and rollback by image digest, rather than relying on mutable tags to identify the release.</li>
+<li><strong>Reconciliation and visibility.</strong> Added checks for drift between GitOps-managed configuration and runtime state to surface discrepancies between intended and observed deployments.</li>
+<li><strong>Validation.</strong> Backend, frontend and browser tests cover selected workflows. Live end-to-end validation is ongoing; this is not a claim of production adoption or enterprise-scale operation.</li>
+</ul>
+</article>
+</section>
 <section id="skills" aria-labelledby="skills-heading"><h2 id="skills-heading">Technical skills</h2>
 <div class="skills">
-<div class="skill"><strong>Platforms and cloud</strong><p>Kubernetes/RKE2/K3s, Docker/Podman, Helm, Argo CD/GitOps, Oracle PCA X10, AWS ECS/ECR, ALB/NLB, Aurora, ElastiCache/Valkey, Route 53, CloudFront, S3, WAF, ACM, CloudWatch, SES/SNS, Client VPN, Proxmox/HPE; GCP architecture/labs, OpenStack/Kolla lab work and Azure platform assessment.</p></div>
-<div class="skill"><strong>Delivery and automation</strong><p>GitLab CI and administration, Jenkins, Terraform, Ansible, SonarQube, Trivy, Nexus, Go, Python, Bash and OCI CLI; Harbor/OWASP Dependency-Check and platform-toolchain assessment.</p></div>
-<div class="skill"><strong>Data, messaging and availability</strong><p>PostgreSQL/Patroni, etcd, HAProxy/Keepalived, Kafka/KRaft, SCRAM/ACLs, Redis, Valkey, MySQL/MariaDB, MongoDB; Sentinel HA and RabbitMQ architecture assessment; backup, restore and failover planning.</p></div>
+<div class="skill"><strong>Platforms and cloud</strong><p>Linux, Kubernetes/RKE2/K3s, Cilium/Hubble, Docker/Podman, Helm, Argo CD, GitOps, Oracle PCA X10, AWS ECS/ECR, ALB/NLB, Aurora, ElastiCache/Valkey, Route 53, CloudFront, S3, WAF, ACM, CloudWatch, SES/SNS, Client VPN, Proxmox/HPE; GCP architecture/labs, OpenStack/Kolla lab work and Azure platform assessment.</p></div>
+<div class="skill"><strong>Delivery and automation</strong><p>GitLab CI and administration, Jenkins, Terraform, Ansible, SonarQube, Trivy, Nexus, Go, Python, Bash and OCI CLI tooling; Go/React developer-platform project (ongoing); Harbor/OWASP Dependency-Check and platform-toolchain assessment.</p></div>
+<div class="skill"><strong>Data, messaging and availability</strong><p>PostgreSQL/Patroni, pgBackRest, etcd, HAProxy/Keepalived, Kafka/KRaft, SCRAM/ACLs, Redis, Valkey, MySQL/MariaDB, MongoDB; Sentinel HA and RabbitMQ architecture assessment; backup, restore and failover planning.</p></div>
 <div class="skill"><strong>Observability and recovery</strong><p>Prometheus, Grafana, Alertmanager, Elasticsearch/Kibana/Fleet, ELK/Loki, CloudWatch, PromQL, SNMP OID/MIB mapping, FMS/SOC integration, exporters, RCA, redundancy tests, tcpdump and Wireshark; Tempo/LGTM and VictoriaMetrics/VictoriaLogs evaluation.</p></div>
-<div class="skill"><strong>Networking and security</strong><p>HAProxy, Nginx, Apache, DNS, TLS/mTLS, OpenSSL, WireGuard, IPsec, MikroTik, FortiGate/FortiWeb, firewall/NAT, network segmentation, scoped egress, CIS hardening and Vault; OpenBao lab work, Gateway API/Envoy and secrets-management assessment.</p></div>
-<div class="skill"><strong>Storage and disaster recovery</strong><p>Ceph S3/RGW, CephFS and NFS-Ganesha architecture; block/object/file storage, erasure coding, replication, metadata tiers, rack failure domains, service and recovery networks, warm and cold standby, RTO/RPO, fencing and DR runbooks.</p></div>
-<div class="skill"><strong>AI platform engineering</strong><p>GPU inference, vLLM, LiteLLM, PostgreSQL-backed gateway identity, OpenAI-compatible APIs, trusted TLS, user and team keys, Go/Google ADK and scoped function tools; service design for sessions, artifact storage, memory, embeddings/RAG and guardrails.</p></div>
+<div class="skill"><strong>Networking and security</strong><p>HAProxy, Nginx, Apache, DNS, TLS/mTLS, OpenSSL, WireGuard, IPsec/Libreswan, MikroTik, FortiGate/FortiWeb, firewall/NAT, segmentation, scoped egress and CIS hardening; Traefik migration planning, Cisco Duo/RADIUS integration assessment, Vault/OpenBao labs, Gateway API/Envoy assessment.</p></div>
+<div class="skill"><strong>Storage and disaster recovery</strong><p>Ceph S3/RGW, CephFS and NFS-Ganesha architecture (proposal); block/object/file storage, erasure coding, replication, metadata tiers, rack failure domains, service and recovery networks, warm and cold standby, RTO/RPO, fencing and DR runbooks.</p></div>
+<div class="skill"><strong>AI platform engineering</strong><p>PoC: GPU inference, vLLM, LiteLLM, PostgreSQL-backed gateway identity, OpenAI-compatible APIs, trusted TLS, user and team keys, Go/Google ADK and scoped function tools; service design for sessions, artifact storage, memory, embeddings/RAG and guardrails.</p></div>
 <div class="skill"><strong>Communications</strong><p>LiveKit SFU/SIP, SBC integration, SIP trunks, RTP, WebRTC, Matrix/Synapse, MAS/OIDC, Coturn, Sygnal, MongooseIM/XMPP and custom Erlang integration; FusionPBX/FreeSWITCH PoC, IVR/DTMF and CDRs. Assessed ejabberd as a messaging alternative.</p></div>
 <div class="skill"><strong>Hosting and integrations</strong><p>WiseCP, Plesk, CloudLinux, Nginx, SMTP, DNS/glue records, WAF routing, service plans, customer and billing workflows, Fonepay and card-payment integration testing, SMS, SAP/SFTP, PHP reporting and Gregorian/Bikram Sambat calendar handling; WHMCS familiarity.</p></div>
 <div class="skill"><strong>Architecture and client delivery</strong><p>HLD/LLD, solution sizing, cost models, RFP assessment, migration/recovery planning, MOPs, RCAs, audit evidence, sprint and daily planning, risks/dependencies, RACI, Gantt timelines, communication matrices, client presentations, vendor and partner coordination, and handover.</p></div>
@@ -657,7 +681,7 @@
 <p class="role-summary">Tribhuvan University, Institute of Engineering | Graduated April 2024</p>
 </section>
 <a class="linkedin-button" href="https://www.linkedin.com/in/abhinashshrestha/">Message me on LinkedIn</a>
-<footer><p>Updated October 2026</p><a href="#top">Back to top</a></footer>
+<footer><p>Updated November 2026</p><a href="#top">Back to top</a></footer>
 </main>
 </body>
 </html>
