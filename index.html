@@ -332,9 +332,10 @@
 <div><h3>Smart Solutions Technology Pvt. Ltd.</h3><div class="title">DevOps Engineer</div></div>
 <div class="role-meta">October 2024 – Present</div>
 </div>
-<p class="role-summary">Design, build and operate client infrastructure, including capacity planning, deployment automation, application integrations, incident recovery, security remediation and lifecycle upgrades. Coordinate technical decisions and implementation with client infrastructure and security teams, application developers and vendors; prepare HLDs, LLDs, change procedures, incident documentation and handover materials.</p>
+<p class="role-summary">Design, build and operate client infrastructure, including capacity planning, deployment automation, application integrations, incident recovery, security remediation and lifecycle upgrades. Coordinate technical decisions and implementation with client infrastructure and security teams, application developers and vendors; translate requirements into delivery plans, clarify technical ownership, sequence dependencies and communicate risks and trade-offs. Prepare HLDs, LLDs, change procedures, incident documentation and handover materials.</p>
 <nav class="project-index" aria-label="Project index">
 <div><p>Platform delivery and operations</p><ul>
+<li><a href="#procurement-platform">Procurement platform</a></li>
 <li><a href="#distribution-platform">Telecom distribution platform</a></li>
 <li><a href="#support">Cross-platform production troubleshooting</a></li>
 <li><a href="#registration-platform">Telecom registration platform</a></li>
@@ -344,7 +345,6 @@
 <li><a href="#payment-platform">Payment infrastructure</a></li>
 </ul></div>
 <div><p>Architecture proposals and assessments</p><ul>
-<li><a href="#procurement-platform">Procurement platform</a></li>
 <li><a href="#storage-service">Ceph storage service</a></li>
 <li><a href="#workforce-platform">Workforce management platform</a></li>
 <li><a href="#idp">Internal Developer Platform</a></li>
@@ -364,6 +364,23 @@
 </ul></div>
 </nav>
 <section class="project-group" id="platforms" aria-labelledby="platforms-heading"><h3 id="platforms-heading">Platform delivery and operations</h3>
+<article class="project" id="procurement-platform">
+<div class="project-head">
+<h4>Procurement platform — cloud architecture, staging delivery and technical coordination</h4>
+<span class="project-note">Architecture and active staging delivery; production readiness ongoing</span>
+</div>
+<p class="context">Design and deliver infrastructure for an enterprise procurement application with external supplier access, internal and administrative workflows, Node.js services, document/PDF processing, ERP integration and audit requirements. Work spans solution design, hands-on platform implementation and technical coordination between client infrastructure/security teams, a cloud delivery partner and application developers.</p>
+<ul>
+<li><strong>Architecture alternatives and sizing.</strong> Compared reuse of an existing RKE2 platform with separate deployments, including lean/non-HA, higher-availability, open-source and licensed variants. Sized compute, data, observability and storage for integration traffic, document processing and background workloads. Explained quorum, failure domains, isolation, backup requirements, operational ownership and cost; revised allocations against client constraints.</li>
+<li><strong>Architecture adaptation and delivery planning.</strong> Prepared an earlier on-premises virtualization design and subsequently translated requirements into an AWS staging architecture as hosting and delivery constraints evolved. Retained HAProxy as a security requirement in the design; separated application runtime, frontend/edge, shared delivery tooling and managed data services. Defined staging prerequisites and deferred production-specific HA, hardening, recovery and acceptance work rather than treating staging as production-ready.</li>
+<li><strong>Cloud and Kubernetes implementation.</strong> Implemented a staging RKE2 cluster with Cilium/Hubble, Argo CD and Envoy Gateway using Kubernetes Gateway API. Established GitOps-managed HTTPRoute configuration, verified reconciliation and route acceptance, and tested the HTTPS application path. Verified private connectivity to managed PostgreSQL from both a worker node and a Kubernetes pod; final database access restrictions remain a separate cutover activity.</li>
+<li><strong>Delivery tooling and deployment workflows.</strong> Designed a centralized GitLab CI and GitOps delivery model with Nexus, SonarQube, Trivy and shared runners. Established protected artifact-publishing and GitOps configuration patterns, including repository onboarding and branch controls. Delivered a staging frontend as a rootless Podman/systemd service after verifying the container image digest; backend delivery and application-specific acceptance remain ongoing.</li>
+<li><strong>Private connectivity and access design.</strong> Defined requirements for AWS Client VPN, private DNS, restricted service access, certificate lifecycle ownership and non-overlapping client address space. Coordinated private routing and connectivity requirements for ERP integration with the responsible infrastructure teams. Specified hostname-based HAProxy routing and dedicated private endpoints for delivery services; VPN, DNS and final service-side routing are pending validation.</li>
+<li><strong>Security governance.</strong> Requested applicable CIS benchmarks and security acceptance criteria from client Information Security before remediation. Reviewed the cloud partner's automated operating-system baseline assessment, distinguished host-level findings from platform/application controls, and identified role-sensitive hardening risks. Coordinated phased remediation, documented-exception requirements and approval dependencies; security acceptance and production hardening remain open.</li>
+<li><strong>Technical delivery and stakeholder coordination.</strong> Translate changing business, security and application requirements into actionable infrastructure tasks, access matrices, dependency sequences and implementation priorities. Review vendor proposals, resolve technical questions, clarify implementation and approval ownership, and communicate delivery risks and trade-offs to engineering and management teams against milestone constraints. Coordinate staging handover and production-readiness dependencies without claiming vendor-managed changes or unvalidated outcomes as personal implementation.</li>
+<li><strong>Recovery and expansion.</strong> Evaluated PostgreSQL/Patroni, managed databases, Kafka, Redis/RabbitMQ, Vault, object storage and monitoring alternatives across design iterations. Planned backups, recovery and expansion separately from local HA; final recovery objectives, production sizing and operational acceptance depend on agreed requirements and validation.</li>
+</ul>
+</article>
 <article class="project" id="distribution-platform">
 <div class="project-head">
 <h4>Telecom distribution platform — Kubernetes and database reliability</h4>
@@ -474,20 +491,6 @@
 </article>
 <a class="back-link" href="#work">Back to project index</a></section>
 <section class="project-group" id="architecture" aria-labelledby="architecture-heading"><h3 id="architecture-heading">Architecture proposals and assessments</h3>
-<article class="project" id="procurement-platform">
-<div class="project-head">
-<h4>Procurement platform — infrastructure architecture</h4>
-<span class="project-note">Design agreed; implementation preparation</span>
-</div>
-<p class="context">Designed a procurement platform with external supplier access, internal and administrative workflows, Node.js services, document/PDF processing, SAP exchange and audit requirements. Refined the design with the client and application team before implementation.</p>
-<ul>
-<li><strong>Architecture alternatives.</strong> Compared extending the existing RKE2 platform with a separate deployment, alongside lean/non-HA, higher-availability, open-source and licensed variants. Explained the topology and quorum needed for each availability target, and the consequences for reuse, isolation, failure domains, support ownership and cost.</li>
-<li><strong>Workload-based sizing.</strong> Sized compute, database, observability and storage around integration traffic, document processing, background work, queues/retries and operating requirements. Separated application-document storage and off-host backups from VM block storage. Revised compute and storage allocations after client budget discussions.</li>
-<li><strong>Evaluated platform components.</strong> Defined runtime/data, DMZ/frontend and deployment/tooling responsibilities across production, staging and shared services. Evaluated dedicated PostgreSQL/Patroni, log monitoring, SFTP/SAP exchange, Kafka, Redis Sentinel/RabbitMQ, Vault HA, OpenTofu, Helm and Argo CD. Storage options included PCA-native storage and self-hosted S3 through RustFS, SeaweedFS or Garage. These components were assessed during design.</li>
-<li><strong>Agreed implementation plan.</strong> Agreed the architecture with the client through diagrams and discussion of alternatives. Retained HAProxy to meet the client’s security requirements following the F5/load-balancing assessment. Prepared the OLVM implementation plan and coordinated licensing/procurement inputs, network/TLS requirements, migration dependencies and the platform-node list with application and client teams.</li>
-<li><strong>Recovery and expansion.</strong> Planned backups, recovery and expansion separately from local HA. The backup strategy and destination, frontend termination and migration dependencies require agreement before go-live. Implementation preparation is underway.</li>
-</ul>
-</article>
 <article class="project" id="storage-service">
 <div class="project-head">
 <h4>Storage-as-a-service — Ceph architecture</h4>
@@ -681,7 +684,7 @@
 <p class="role-summary">Tribhuvan University, Institute of Engineering | Graduated April 2024</p>
 </section>
 <a class="linkedin-button" href="https://www.linkedin.com/in/abhinashshrestha/">Message me on LinkedIn</a>
-<footer><p>Updated November 2026</p><a href="#top">Back to top</a></footer>
+<footer><p>Updated December 2026</p><a href="#top">Back to top</a></footer>
 </main>
 </body>
 </html>
